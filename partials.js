@@ -96,6 +96,13 @@ const PAGE_CONFIG = {
         ctaHref: 'index.html#pricing', ctaLabel: 'VIEW_PRICING', ctaExternal: false,
         current: 'cv-review',
     },
+    'linkedin-review': {
+        isHome: false,
+        navStatusLabel: 'DATABASE', navStatusValue: 'ACCESSED', navStatusColor: 'text-cyan',
+        reviewsHref: 'index.html#reviews',
+        ctaHref: 'index.html#pricing', ctaLabel: 'VIEW_PRICING', ctaExternal: false,
+        current: 'linkedin-review',
+    },
     privacy: {
         isHome: false,
         navStatusLabel: 'DATABASE', navStatusValue: 'ACCESSED', navStatusColor: 'text-cyan',
@@ -130,7 +137,7 @@ function buildNavHtml(pageKey) {
         return `<a href="${href}" class="${cls}"${currentAttr}>${label}</a>`;
     };
 
-    const dropdownDestinations = ['salaries', 'quiz', 'interview-prep', 'role-quiz', 'cv-review'];
+    const dropdownDestinations = ['salaries', 'quiz', 'interview-prep', 'role-quiz', 'cv-review', 'linkedin-review'];
     const triggerClasses = ['nav-item', 'nav-dropdown-trigger', dropdownDestinations.includes(cfg.current) ? 'text-cyan' : ''].filter(Boolean).join(' ');
 
     const ctaHref = cfg.ctaExternal ? cfg.ctaHref : cfg.ctaHref;
@@ -160,6 +167,7 @@ function buildNavHtml(pageKey) {
                         ${dropdownLink('quiz', 'Quiz', 'quiz.html')}
                         ${dropdownLink('interview-prep', 'Interview Prep', 'interview-prep.html')}
                         ${dropdownLink('cv-review', 'Free CV Review', 'cv-review.html')}
+                        ${dropdownLink('linkedin-review', 'Free LinkedIn Review', 'linkedin-review.html')}
                     </div>
                 </div>
                 ${navItem('events', 'EVENTS', anchor('events'))}
