@@ -496,7 +496,7 @@ async function initIntakeSpots() {
             if (!res.ok || !data.checkoutUrl) throw new Error(data.error || 'Could not start the payment.');
             window.location.href = data.checkoutUrl;
         } catch (err) {
-            showError(`${err.message} Please try again, or book a free call instead.`);
+            showError(`${err.message} Please try again in a minute.`);
             submit.disabled = false;
             submit.textContent = 'PAY_R200_AND_BOOK()';
         }
