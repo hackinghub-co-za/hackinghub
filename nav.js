@@ -25,7 +25,7 @@ document.addEventListener('DOMContentLoaded', () => {
         links.classList.contains('is-open') ? closeMenu() : openMenu();
     });
 
-    // Resources dropdown (Roadmaps/Salaries/Quiz/Interview Prep folded
+    // Resources dropdown (Roadmaps/Salaries/Interview Prep folded
     // under one trigger). Desktop: a floating panel via CSS. Mobile: styled
     // position:static so it just expands inline within the hamburger menu
     // instead - same trigger/toggle logic drives both, only the CSS differs.

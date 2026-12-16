@@ -16,7 +16,7 @@
  * Bump CACHE_VERSION whenever the precache list or this file changes.
  */
 
-const CACHE_VERSION = 'hh-cache-v7';
+const CACHE_VERSION = 'hh-cache-v8';
 
 // The app shell — enough to render any page offline.
 const PRECACHE_URLS = [
@@ -24,7 +24,6 @@ const PRECACHE_URLS = [
   '/index.html',
   '/reviews.html',
   '/salaries.html',
-  '/quiz.html',
   '/interview-prep.html',
   '/offline.html',
   '/styles.css',

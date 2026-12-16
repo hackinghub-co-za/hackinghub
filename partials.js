@@ -164,7 +164,6 @@ function buildNavHtml(pageKey) {
                         ${dropdownLink('roadmaps', 'Roadmaps', anchor('roadmaps'))}
                         ${dropdownLink('salaries', 'Salaries', 'salaries.html')}
                         ${dropdownLink('role-quiz', 'Which Role Are You?', 'role-quiz.html')}
-                        ${dropdownLink('quiz', 'Quiz', 'quiz.html')}
                         ${dropdownLink('interview-prep', 'Interview Prep', 'interview-prep.html')}
                         ${dropdownLink('cv-review', 'Free CV Review', 'cv-review.html')}
                         ${dropdownLink('linkedin-review', 'Free LinkedIn Review', 'linkedin-review.html')}

@@ -42,13 +42,6 @@
       "icons": [{ "src": "images/icon-192.png", "sizes": "192x192" }]
     },
     {
-      "name": "Practice Quiz",
-      "short_name": "Quiz",
-      "description": "Free CompTIA Security+ practice questions",
-      "url": "/quiz.html?source=pwa",
-      "icons": [{ "src": "images/icon-192.png", "sizes": "192x192" }]
-    },
-    {
       "name": "AI Interview Prep",
       "short_name": "Interview",
       "description": "Generate tailored interview questions from a job description",
