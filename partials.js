@@ -31,7 +31,7 @@ const SITE_FOOTER_HTML = `
         <div class="footer-left">
             <div class="logo">HACKING <span class="text-lime">HUB</span></div>
             <p class="copy">&copy; 2025 // SECURING_THE_FUTURE</p>
-            <p class="copy"><a href="privacy.html" style="color: inherit;">Privacy Policy</a></p>
+            <p class="copy"><a href="https://siyacybersecurity.substack.com" target="_blank" rel="noopener noreferrer" style="color: inherit;">Monthly newsletter</a> &middot; <a href="privacy.html" style="color: inherit;">Privacy Policy</a></p>
         </div>
         <div class="footer-quote">
             "CONSISTENT EFFORT BEATS OCCASIONAL BURSTS OF MOTIVATION."

@@ -2494,3 +2494,37 @@ a.intake-pill:hover {
     background: rgba(255, 255, 255, 0.04);
     border-color: var(--border-color);
 }
+
+/* Newsletter signup above the LinkedIn banner. Substack's form is a white
+   card in an iframe, so it sits on its own rounded panel. */
+.newsletter-inner {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 480px);
+    gap: 40px;
+    align-items: center;
+}
+.newsletter-text p {
+    color: var(--text-secondary);
+    max-width: 520px;
+    line-height: 1.7;
+    margin-top: 12px;
+}
+.newsletter-form iframe {
+    width: 100%;
+    max-width: 480px;
+    height: 150px;
+    border-radius: 12px;
+    background: #fff;
+    display: block;
+}
+.newsletter-archive {
+    display: inline-flex;
+    gap: 8px;
+    align-items: center;
+    margin-top: 12px;
+    color: var(--cyber-lime);
+    font-size: 0.9rem;
+}
+@media (max-width: 860px) {
+    .newsletter-inner { grid-template-columns: minmax(0, 1fr); gap: 20px; }
+}
