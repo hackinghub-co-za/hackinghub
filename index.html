@@ -968,21 +968,35 @@
                 </div>
             </div>
 
-            <!-- Pay first (PayFast), then pick a time (Cal.com). script.js asks the
-                 consultation-checkout function for a signed PayFast link. -->
+            <!-- Pay by EFT, then pick a time (Cal.com). Step 1 takes the name and
+                 email, step 2 shows the bank details and the booking link
+                 (script.js). Siya checks the EFT is in before the call. -->
             <dialog id="consult-dialog" class="consult-dialog" aria-labelledby="consult-dialog-title">
                 <form id="consult-form" novalidate>
                     <button type="button" class="consult-close" data-consult-close aria-label="Close">&times;</button>
                     <div class="pricing-tier-label text-cyan" style="margin-bottom: 8px;">ONE_OFF_CONSULTATION &middot; R200</div>
                     <h3 id="consult-dialog-title" class="consult-title">Book 30 minutes with Siya</h3>
-                    <p class="consult-desc">Pay R200 securely with PayFast, then pick a time that suits you.</p>
-                    <label for="consult-name">Your name</label>
-                    <input id="consult-name" name="name" type="text" autocomplete="name" required maxlength="100">
-                    <label for="consult-email">Your email</label>
-                    <input id="consult-email" name="email" type="email" autocomplete="email" required maxlength="200">
-                    <p class="consult-error" id="consult-error" role="alert" hidden></p>
-                    <button type="submit" class="btn btn-cyan-solid pricing-btn" id="consult-submit">PAY_R200_AND_BOOK()</button>
-                    <p class="consult-fine">You’ll be taken to PayFast to pay, then straight to the booking calendar.</p>
+                    <div id="consult-step1">
+                        <p class="consult-desc">Pay R200 by EFT, then pick a time that suits you.</p>
+                        <label for="consult-name">Your name</label>
+                        <input id="consult-name" name="name" type="text" autocomplete="name" required maxlength="100">
+                        <label for="consult-email">Your email</label>
+                        <input id="consult-email" name="email" type="email" autocomplete="email" required maxlength="200">
+                        <p class="consult-error" id="consult-error" role="alert" hidden></p>
+                        <button type="submit" class="btn btn-cyan-solid pricing-btn" id="consult-submit">NEXT: PAYMENT_DETAILS()</button>
+                    </div>
+                    <div id="consult-step2" hidden>
+                        <p class="consult-desc">Pay <strong>R200</strong> by EFT into:</p>
+                        <dl class="consult-bank">
+                            <dt>Account holder</dt><dd>Hacker Hub Pty Ltd</dd>
+                            <dt>Bank</dt><dd>FNB, Gold Business Account</dd>
+                            <dt>Account number</dt><dd>63200814803</dd>
+                            <dt>Branch code</dt><dd>250655</dd>
+                            <dt>Reference</dt><dd id="consult-ref"></dd>
+                        </dl>
+                        <a class="btn btn-cyan-solid pricing-btn" id="consult-book" href="https://cal.com/siya-gladile-yabcoe/consultation" target="_blank" rel="noopener">I'VE_PAID: PICK_A_TIME()</a>
+                        <p class="consult-fine">Your call is confirmed once the R200 is in the account. Questions? siya@hackinghub.co.za</p>
+                    </div>
                 </form>
             </dialog>
 

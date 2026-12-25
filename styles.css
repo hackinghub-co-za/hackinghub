@@ -1815,6 +1815,50 @@ footer {
     margin: 6px 0 0;
 }
 
+.consult-dialog [hidden] {
+    display: none !important;
+}
+
+#consult-step1,
+#consult-step2 {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.consult-bank {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: 6px 14px;
+    margin: 4px 0 0;
+    padding: 14px;
+    border: 1px solid var(--border-color);
+    background: rgba(255, 255, 255, 0.03);
+    font-size: 0.9rem;
+}
+
+.consult-bank dt {
+    color: var(--text-secondary);
+    font-family: 'Fira Code', monospace;
+    font-size: 0.75rem;
+    align-self: center;
+}
+
+.consult-bank dd {
+    margin: 0;
+    font-weight: 600;
+    overflow-wrap: anywhere;
+}
+
+#consult-ref {
+    color: var(--cyber-cyan);
+}
+
+.consult-dialog a.pricing-btn {
+    text-align: center;
+    text-decoration: none;
+}
+
 .consult-fine {
     font-size: 0.75rem;
     color: var(--text-tertiary);

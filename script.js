@@ -455,21 +455,25 @@ async function initIntakeSpots() {
 
 
 // ===== PAID 30-MINUTE CONSULTATION =====
-// Pay first, then book: the consultation-checkout function (admin dashboard
-// repo) returns a signed PayFast link for the fixed R200 price; after paying,
-// PayFast sends the visitor to the Cal.com booking page with their details
-// filled in.
+// Pay by EFT, then book: step 1 takes the visitor's name and email, step 2
+// shows the bank details with "Consult <name>" as the reference and a link to
+// the Cal.com booking page with their details filled in. Siya checks the EFT
+// is in before the call.
+const CONSULT_BOOKING_URL = 'https://cal.com/siya-gladile-yabcoe/consultation';
 (function setupConsultation() {
     const dialog = document.getElementById('consult-dialog');
     const form = document.getElementById('consult-form');
     if (!dialog || !form) return;
     const errorEl = document.getElementById('consult-error');
-    const submit = document.getElementById('consult-submit');
+    const step1 = document.getElementById('consult-step1');
+    const step2 = document.getElementById('consult-step2');
 
     const showError = (msg) => { errorEl.textContent = msg; errorEl.hidden = !msg; };
 
     document.querySelectorAll('[data-consult-open]').forEach((btn) => btn.addEventListener('click', () => {
         showError('');
+        step1.hidden = false;
+        step2.hidden = true;
         if (typeof dialog.showModal === 'function') dialog.showModal();
         else dialog.setAttribute('open', '');
         document.getElementById('consult-name').focus();
@@ -477,28 +481,16 @@ async function initIntakeSpots() {
     dialog.querySelectorAll('[data-consult-close]').forEach((btn) => btn.addEventListener('click', () => dialog.close()));
     dialog.addEventListener('click', (e) => { if (e.target === dialog) dialog.close(); });
 
-    form.addEventListener('submit', async (e) => {
+    form.addEventListener('submit', (e) => {
         e.preventDefault();
-        const name = form.name.value.trim();
-        const email = form.email.value.trim();
+        const name = document.getElementById('consult-name').value.trim();
+        const email = document.getElementById('consult-email').value.trim();
         if (name.length < 2) return showError('Please enter your name.');
         if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return showError('Please enter a valid email address.');
         showError('');
-        submit.disabled = true;
-        submit.textContent = 'TAKING_YOU_TO_PAYFAST...';
-        try {
-            const res = await fetch(`${SUPABASE_URL}/functions/v1/consultation-checkout`, {
-                method: 'POST',
-                headers: { 'Content-Type': 'application/json' },
-                body: JSON.stringify({ name, email }),
-            });
-            const data = await res.json().catch(() => ({}));
-            if (!res.ok || !data.checkoutUrl) throw new Error(data.error || 'Could not start the payment.');
-            window.location.href = data.checkoutUrl;
-        } catch (err) {
-            showError(`${err.message} Please try again in a minute.`);
-            submit.disabled = false;
-            submit.textContent = 'PAY_R200_AND_BOOK()';
-        }
+        document.getElementById('consult-ref').textContent = `Consult ${name}`.slice(0, 30);
+        document.getElementById('consult-book').href = `${CONSULT_BOOKING_URL}?${new URLSearchParams({ name, email }).toString()}`;
+        step1.hidden = true;
+        step2.hidden = false;
     });
 })();
